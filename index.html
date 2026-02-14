@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Our Valentine Journey ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  text-align:center;
+  color:white;
+  min-height:100vh;
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+  transition:1s ease-in-out;
+  overflow-x:hidden;
+}
+
+.center{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:90%;
+  max-width:400px;
+}
+
+h1{
+  font-size:22px;
+}
+h2{
+  font-size:20px;
+  width:90%;
+  margin:auto;
+  line-height:1.5;
+}
+
+
+button{
+  padding:12px 20px;
+  margin:10px;
+  border:none;
+  border-radius:25px;
+  font-size:16px;
+  cursor:pointer;
+  background:linear-gradient(45deg,#ff0066,#ff4d94);
+  color:white;
+  width:130px;
+}
+.day{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:center;
+  padding:40px 20px;
+}
+.day-content{
+  margin-top:40px;
+}
+
+.day-buttons{
+  position:relative;
+  width:100%;
+  min-height:120px;
+}
+
+.day-buttons button:last-child{
+  position:absolute;
+  right:20px;
+  bottom:20px;
+}
+
+.nextBtn{
+  margin-top:auto;
+  margin-bottom:40px;
+}
+
+.quote{
+  font-size:18px;
+  line-height:1.6;
+  text-shadow:2px 2px 10px black;
+  margin-bottom:70px;   /* space above next button */
+  padding:0 20px;
+}
+
+
+
+button:hover{
+  transform:scale(1.05);
+}
+
+input{
+  padding:10px;
+  border-radius:20px;
+  border:none;
+  width:80%;
+  max-width:250px;
+}
+
+.hidden{
+  display:none !important;
+}
+
+.runaway{
+  position:absolute;
+}
+
+video{
+  width:100%;
+  height:100vh;how to depoly it
+  object-fit:cover;
+}
+#forever{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100vh;
+  background-image:url('us/forever.jpeg');
+  background-size:cover;
+  background-position:center;
+  justify-content:center;
+  align-items:flex-start;   /* move content to top */
+  text-align:center;
+  padding-top:60px;         /* space from top */
+}
+.finalText{
+  font-size:30px;
+  font-weight:bold;
+  color:white;
+  text-shadow:2px 2px 25px black;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{ text-shadow:2px 2px 20px black; }
+  to{ text-shadow:2px 2px 40px #ff4d94; }
+}
+
+</style>
+</head>
+
+<body id="body" style="background-image:url('us/background.jpg')">
+
+<audio id="heartbeat" src="heartbeat.mp3"></audio>
+
+<!-- PASSWORD -->
+<div id="login" class="center">
+<h1>Enter Password To Unlock My Heart ❤️</h1>
+<input type="password" id="pass">
+<br><br>
+<button onclick="unlock()">Unlock</button>
+</div>
+
+<!-- DAY 1 -->
+<div id="day1" class="day hidden">
+
+  <div class="day-content">
+    <h1>Day 1 - Rose Day 🌹</h1>
+  </div>
+
+  <div class="day-buttons">
+    <button onclick="accept1()">Accept ❤️</button>
+    <button id="no1" class="runaway" onmouseover="moveNo('no1')">No 😜</button>
+    <br><br>
+    <button id="next1" class="hidden" onclick="open2()">Next ➡</button>
+  </div>
+
+</div>
+
+
+<!-- DAY 2 -->
+<div id="day2" class="day hidden">
+
+  <div class="day-content">
+    <h1>Day 2 - Propose Day 💍</h1>
+  </div>
+
+  <div class="day-buttons">
+    <button onclick="accept2()">Accept ❤️</button>
+    <button id="no2" class="runaway" onmouseover="moveNo('no2')">No 😜</button>
+    <br><br>
+    <button id="next2" class="hidden nextBtn" onclick="open3()">Next ➡</button>
+  </div>
+
+</div>
+
+
+<!-- DAY 3 -->
+<div id="day3" class="day hidden">
+
+  <div class="day-content">
+    <h1>Day 3 - Chocolate Day 🍫</h1>
+  </div>
+
+  <div class="day-buttons">
+    <button onclick="accept3()">Accept ❤️</button>
+    <button id="no3" class="runaway" onmouseover="moveNo('no3')">No 😜</button>
+    <br><br>
+    <button id="next3" class="hidden nextBtn" onclick="open4()">Next ➡</button>
+  </div>
+
+</div>
+
+
+<!-- DAY 4 -->
+<div id="day4" class="day hidden">
+
+  <div class="day-content">
+    <h1>Day 4 - Teddy Day 🧸</h1>
+  </div>
+
+  <div class="day-buttons">
+    <button onclick="accept4()">Accept ❤️</button>
+    <button id="no4" class="runaway" onmouseover="moveNo('no4')">No 😜</button>
+    <br><br>
+    <button id="next4" class="hidden nextBtn" onclick="open5()">Next ➡</button>
+  </div>
+
+</div>
+
+
+<!-- DAY 5 -->
+<div id="day5" class="day hidden">
+
+  <div class="day-content">
+    <h1>Day 5 - Promise Day 🤞</h1>
+  </div>
+
+  <div class="day-buttons">
+    <button onclick="accept5()">Accept ❤️</button>
+    <button id="no5" class="runaway" onmouseover="moveNo('no5')">No 😜</button>
+    <br><br>
+    <button id="next5" class="hidden nextBtn" onclick="open6()">Next ➡</button>
+  </div>
+
+</div>
+
+
+<!-- DAY 6 -->
+<div id="day6" class="day hidden">
+
+  <div class="day-content">
+    <h1>Day 6 - Hug Day 🤗</h1>
+  </div>
+
+  <div class="day-buttons">
+    <button onclick="accept6()">Accept ❤️</button>
+    <button id="no6" class="runaway" onmouseover="moveNo('no6')">No 😜</button>
+    <br><br>
+    <button id="next6" class="hidden nextBtn" onclick="open7()">Next ➡</button>
+  </div>
+
+</div>
+
+<!-- DAY 7 -->
+<div id="day7" class="day hidden">
+
+  <div class="day-content">
+    <h1>Day 7 - Kiss Day 😘</h1>
+  </div>
+
+  <div class="day-buttons">
+    <button onclick="accept7()">Accept ❤️</button>
+    <button id="no7" class="runaway" onmouseover="moveNo('no7')">No 😜</button>
+    <br><br>
+    <button id="next7" class="hidden nextBtn" onclick="openValentine()">Next ➡</button>
+  </div>
+
+</div>
+
+
+<!-- VALENTINE -->
+<div id="valentine" class="day hidden">
+
+  <div class="day-content">
+    <h1>Will You Be My Valentine? ❤️</h1>
+  </div>
+
+  <div class="day-buttons">
+    <button onclick="finalYes()">Yes Forever ❤️</button>
+    <button id="no8" class="runaway" onmouseover="moveNo('no8')">No 😜</button>
+  </div>
+
+</div>
+
+
+<!-- COUNTDOWN -->
+<div id="countdown" class="center hidden">
+<h1 id="countText"></h1>
+</div>
+
+<video id="video" class="hidden" width="100%" controls>
+<source src="us/video.mp4" type="video/mp4">
+</video>
+
+<!-- FINAL LOVE SCREEN -->
+<div id="forever" class="hidden">
+  <div class="finalText">
+    I Love You Ever & Forever ❤️
+    Happy Valentine's Day my Love ❤️ 
+  </div>
+</div>
+
+<script>
+
+function unlock(){
+  let password=document.getElementById("pass").value;
+  if(password==="0820"){
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("body").style.backgroundImage="url('us/day1.jpeg')";
+    document.getElementById("day1").classList.remove("hidden");
+  } else alert("Wrong Password 😜");
+}
+
+function moveNo(id){
+  let btn=document.getElementById(id);
+
+  let maxX = window.innerWidth - btn.offsetWidth;
+  let maxY = window.innerHeight - btn.offsetHeight;
+
+  let x = Math.random() * maxX;
+  let y = Math.random() * maxY;
+
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+}
+
+function showLove(dayNumber, bgImage, message, quoteText){
+
+  let dayDiv = document.getElementById("day"+dayNumber);
+
+  // Change background
+  body.style.backgroundImage = "url('us/"+bgImage+"')";
+
+  // Hide Accept & No buttons
+  dayDiv.querySelector("button:nth-of-type(1)").style.display = "none";
+  document.getElementById("no"+dayNumber).style.display = "none";
+
+  // Change heading
+  dayDiv.querySelector("h1").innerText = message;
+
+  // Add quote
+  let quote = document.createElement("div");
+  quote.className = "quote";
+  quote.innerHTML = quoteText;
+  dayDiv.querySelector(".day-buttons").appendChild(quote);
+
+
+  // Show next button
+  let nextBtn = document.getElementById("next"+dayNumber);
+  nextBtn.classList.remove("hidden");
+}
+function accept1(){
+  showLove(1,"01.jpeg",
+    "Happy Rose Day 🌹",
+    "🌹 Our love is like a fresh rose, forever bright and full of love. <br> You are the fragrance of my life ❤️"
+  );
+}
+
+function accept2(){
+  showLove(2,"02.jpeg",
+    "Happy Propose Day 💍",
+    "💍 I promise to love you today, tomorrow and forever and You are the best thing I never planned for. I want to be with you, now and forever. <br> Will you always be mine? ❤️"
+  );
+}
+
+function accept3(){
+  showLove(3,"03.jpeg",
+    "Happy Chocolate Day 🍫",
+    "🍫 Just like chocolate, My life is sweeter with you in it. <br> I crave you every day ❤️"
+  );
+}
+
+function accept4(){
+  showLove(4,"04.jpeg",
+    "Happy Teddy Day 🧸",
+    "🧸 You may not be fluffy like a teddy, but you're definitely softer on my heart. <br> I would never let you go ❤️"
+  );
+}
+
+function accept5(){
+  showLove(5,"05.jpeg",
+    "Happy Promise Day 🤞",
+    "🤞 On this Promise Day, I vow to choose you—today, tomorrow, always be your safe place, be with you at high or low and love u every single day. <br> Forever yours ❤️"
+  );
+}
+
+function accept6(){
+  showLove(6,"06.jpeg",
+    "Happy Hug Day 🤗",
+    "🤗 In your arms, I find peace. Stay close to me always. <br> Your hug feels like home ❤️"
+  );
+}
+
+function accept7(){
+  showLove(7,"07.jpeg",
+    "Happy Kiss Day 😘",
+    "😘 My words may fail to express my love for you, but my lips won't lie when they kiss you. <br> Let’s seal our love forever ❤️"
+  );
+}
+function open2(){
+  document.getElementById("day1").classList.add("hidden");
+  document.getElementById("body").style.backgroundImage="url('us/day2.jpeg')";
+  document.getElementById("day2").classList.remove("hidden");
+}
+
+function open3(){
+  document.getElementById("day2").classList.add("hidden");
+  document.getElementById("body").style.backgroundImage="url('us/day3.jpeg')";
+  document.getElementById("day3").classList.remove("hidden");
+}
+
+function open4(){
+  document.getElementById("day3").classList.add("hidden");
+  document.getElementById("body").style.backgroundImage="url('us/day4.jpeg')";
+  document.getElementById("day4").classList.remove("hidden");
+}
+
+function open5(){
+  document.getElementById("day4").classList.add("hidden");
+  document.getElementById("body").style.backgroundImage="url('us/day5.jpeg')";
+  document.getElementById("day5").classList.remove("hidden");
+}
+
+function open6(){
+  document.getElementById("day5").classList.add("hidden");
+  document.getElementById("body").style.backgroundImage="url('us/day6.jpeg')";
+  document.getElementById("day6").classList.remove("hidden");
+}
+
+function open7(){
+  document.getElementById("day6").classList.add("hidden");
+  document.getElementById("body").style.backgroundImage="url('us/day7.jpeg')";
+  document.getElementById("day7").classList.remove("hidden");
+}
+
+function openValentine(){
+  document.getElementById("day7").classList.add("hidden");
+  document.getElementById("body").style.backgroundImage="url('us/day8.jpeg')";
+  document.getElementById("valentine").classList.remove("hidden");
+}
+
+
+function finalYes(){
+  valentine.classList.add("hidden");
+  countdown.classList.remove("hidden");
+  heartbeat.play();
+  let c=5;
+  let i=setInterval(()=>{
+    countText.innerText="Starting in "+c+" ❤️";
+    c--;
+    if(c<0){
+      clearInterval(i);
+      heartbeat.pause();
+      countdown.classList.add("hidden");
+      video.classList.remove("hidden");
+      video.play();
+      video.onended = function(){
+  video.classList.add("hidden");
+document.getElementById("forever").classList.remove("hidden");
+}
+    }
+  },1000);
+}
+
+</script>
+</body>
+</html>
